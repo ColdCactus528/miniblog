@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8080:80"         
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: miniblog
+      DB_USER: miniblog
+      DB_PASS: secret
+      APP_SECRET: "change_me_please_32chars_min"
+    volumes:
+      - ./:/var/www/html  
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: miniblog
+      MYSQL_USER: miniblog
+      MYSQL_PASSWORD: secret
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    ports:
+      - "8081:80"         
+    environment:
+      PMA_HOST: db
+      PMA_USER: miniblog
+      PMA_PASSWORD: secret
+    depends_on:
+      - db
+
+volumes:
+  dbdata:

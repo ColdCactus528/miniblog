@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+.phpunit.result.cache
+vendor/
+
+.env
+*.local.php
+
+dbdata/

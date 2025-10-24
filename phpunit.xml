@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="tests/bootstrap.php" colors="true" executionOrder="depends,defects">
+  <testsuites>
+    <testsuite name="MiniBlog">
+      <directory>tests</directory>
+    </testsuite>
+  </testsuites>
+  <php>
+    <env name="DB_DSN" value="mysql:host=localhost;port=3306;dbname=miniblog_test;charset=utf8mb4"/>
+    <env name="DB_USER" value="root"/>
+    <env name="DB_PASS" value=""/>
+    <env name="APP_SECRET" value="test_secret_please_change"/>
+  </php>
+</phpunit>
